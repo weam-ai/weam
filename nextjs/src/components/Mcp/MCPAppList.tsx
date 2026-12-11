@@ -3,6 +3,7 @@ import AsanaIcon from '@/icons/AsanaIcon';
 import CalendlyIcon from '@/icons/CalendlyIcon';
 import CanvaIcon from '@/icons/CanvaIcon';
 import FigmaIcon from '@/icons/FigmaIcon';
+import FlooIcon from '@/icons/FlooIcon';
 import GitHubIcon from '@/icons/GitHubIcon';
 import GmailIcon from '@/icons/GmailIcon';
 import GoogleCalendarIcon from '@/icons/GoogleCalendarIcon';
@@ -32,6 +33,7 @@ export const MCP_CODES = {
     "FIGMA": "FIGMA",
     "CALENDLY": "CALENDLY",
     "ZOOM": "ZOOM",
+    "FLOO": "FLOO",
 }
 
 export const MCP_TOOLS = {
@@ -116,6 +118,10 @@ export const MCP_TOOLS = {
         "create_n8n_workflow",
         "update_n8n_workflow",
         "execute_n8n_workflow"
+    ],
+    [MCP_CODES.FLOO]: [
+        "floo_list_tools",
+        "floo_call_tool"
     ]
 };
 
@@ -260,6 +266,16 @@ const MCP_OPTIONS = [
             "execute_n8n_workflow", 
             "update_n8n_workflow"
         ]
+    },
+    {
+        icon: <FlooIcon className="size-6" />,
+        title: 'Floo',
+        code: MCP_CODES.FLOO,
+        description:
+            'Connect Floo to build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage.',
+        buttonText: MCP_CONFIGURE_BUTTON_NAME,
+        buttonClassName: MCP_BUTTON_CLASSNAME,
+        tools: ["floo_list_tools", "floo_call_tool"]
     },
     {
         icon: <FigmaIcon className="size-6" />,

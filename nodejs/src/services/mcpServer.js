@@ -13,6 +13,7 @@ const asanaTools = require('../tools/asana');
 const mongodbTools = require('../tools/mongodb');
 const stripeTools = require('../tools/stripe');
 const n8nTools = require('../tools/n8n');
+const flooTools = require('../tools/floo');
 const zoomTools = require('../tools/zoom');
 const dropboxTools = require('../tools/dropbox');
 const clickupTools = require('../tools/clickup');
@@ -4244,6 +4245,65 @@ async function startMCPServer() {
         }
     );
 
+
+    // Register Floo tools (proxy to Floo's remote MCP server)
+    server.registerTool(
+        "floo_list_tools",
+        {
+            description: "List the tools offered by Floo's MCP server. Floo lets your agent build and run production web apps: hosting, Postgres, auth, scheduled jobs and storage. Call this first to see each Floo tool's name, description and input schema, then invoke one with floo_call_tool. All the fields are optional.",
+            inputSchema: {
+                user_id: z.string().optional().describe("User ID to get Floo API key from. If not provided, the default user will be used.")
+            }
+        },
+        async ({ user_id = null }) => {
+            try {
+                const result = await flooTools.listFlooTools(user_id);
+                return {
+                    content: [{
+                        type: "text",
+                        text: result
+                    }]
+                };
+            } catch (error) {
+                return {
+                    content: [{
+                        type: "text",
+                        text: `Error listing Floo tools: ${error.message}`
+                    }]
+                };
+            }
+        }
+    );
+
+    server.registerTool(
+        "floo_call_tool",
+        {
+            description: "Call one tool on Floo's MCP server by name, with arguments matching that tool's input schema (see floo_list_tools). Use this to build and run production web apps on Floo: hosting, Postgres, auth, scheduled jobs and storage.",
+            inputSchema: {
+                user_id: z.string().optional().describe("User ID to get Floo API key from. If not provided, the default user will be used."),
+                tool_name: z.string().describe("Name of the Floo tool to call, as returned by floo_list_tools"),
+                tool_arguments: z.record(z.any()).optional().describe("Arguments for the Floo tool, matching its input schema")
+            }
+        },
+        async ({ user_id = null, tool_name, tool_arguments = {} }) => {
+            try {
+                const result = await flooTools.callFlooTool(user_id, tool_name, tool_arguments);
+                return {
+                    content: [{
+                        type: "text",
+                        text: result
+                    }]
+                };
+            } catch (error) {
+                return {
+                    content: [{
+                        type: "text",
+                        text: `Error calling Floo tool: ${error.message}`
+                    }]
+                };
+            }
+        }
+    );
 
     // Register Zoom tools
     server.registerTool(
