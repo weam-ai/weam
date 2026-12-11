@@ -10,6 +10,8 @@ import GitHubIcon from '@/icons/GitHubIcon';
 import MongoDBConfigModal from './MongoDBConfigModal';
 import MongoDBIcon from '@/icons/MongoDBIcon';
 import N8nConfigModal from './N8nConfigModal';
+import FlooConfigModal from './FlooConfigModal';
+import FlooIcon from '@/icons/FlooIcon';
 import NeightNIcon from '@/icons/nEightnIcon';
 // import AsanaConfigModal from './AsanaConfigModal';
 // import AirtableConfigModal from './AirtableConfigModal';
@@ -67,6 +69,7 @@ const ConnectedAppSelection = ({ filteredApps, fromDialog = false, mcpData }) =>
         N8N: false,
         FIGMA: false,
         CALENDLY: false,
+        FLOO: false,
     });
     const [loading, setLoading] = useState(false);
 
@@ -255,6 +258,24 @@ const ConnectedAppSelection = ({ filteredApps, fromDialog = false, mcpData }) =>
                     <N8nConfigModal 
                         isOpen={showConfigurationModal.N8N}
                         onClose={() => handleCloseModal(MCP_CODES.N8N)}
+                        mcpData={mcpData}
+                    />
+                )
+            }
+            {
+                isConnected(MCP_CODES.FLOO) ? (
+                    <MCPDisconnectDialog
+                        open={showConfigurationModal.FLOO}
+                        closeModal={() => handleCloseModal(MCP_CODES.FLOO)}
+                        onDisconnect={() => handleDisconnect(MCP_CODES.FLOO)}
+                        serviceName="Floo"
+                        serviceIcon={<FlooIcon className="size-6" />}
+                        loading={loading}
+                    />
+                ) : showConfigurationModal.FLOO && (
+                    <FlooConfigModal
+                        isOpen={showConfigurationModal.FLOO}
+                        onClose={() => handleCloseModal(MCP_CODES.FLOO)}
                         mcpData={mcpData}
                     />
                 )
